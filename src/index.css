@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+:root {
+  --theme-bg: #F5F1E8;
+  --theme-surface: #F5F1E8;
+  --theme-surface-alt: #EDE8DC;
+  --theme-fg: #0F2A30;
+  --theme-fg-muted: #3A545A;
+  --theme-fg-soft: rgba(15, 42, 48, 0.88);
+  --theme-border: rgba(15, 42, 48, 0.14);
+  --theme-border-strong: rgba(15, 42, 48, 0.28);
+  --theme-header-bg: rgba(245, 241, 232, 0.88);
+  --theme-header-bg-solid: rgba(245, 241, 232, 0.94);
+
+  --theme-accent: #85CED1;
+  --theme-accent-soft: rgba(133, 206, 209, 0.35);
+  --theme-on-accent: #0F2A30;
+
+  --theme-btn-bg: #0F2A30;
+  --theme-btn-fg: #F5F1E8;
+  --theme-btn-hover-bg: #85CED1;
+  --theme-btn-hover-fg: #0F2A30;
+
+  --theme-ribbon: #85CED1;
+  --theme-ribbon-opacity: 1;
+  --theme-dot-scale: 1;
+
+  --theme-marquee-bg: #85CED1;
+  --theme-marquee-fg: #0F2A30;
+  --theme-marquee-sep: rgba(15, 42, 48, 0.6);
+
+  --theme-footer-bg: #85CED1;
+  --theme-footer-fg: #0F2A30;
+  --theme-footer-fg-soft: rgba(15, 42, 48, 0.85);
+  --theme-footer-border: rgba(15, 42, 48, 0.18);
+  --theme-footer-accent: #0F2A30;
+  --theme-footer-btn-bg: #0F2A30;
+  --theme-footer-btn-fg: #F5F1E8;
+  --theme-footer-outline: rgba(15, 42, 48, 0.45);
+  --theme-footer-outline-hover-bg: #0F2A30;
+  --theme-footer-outline-hover-fg: #F5F1E8;
+
+  --theme-modal-backdrop: rgba(15, 42, 48, 0.8);
+  --theme-viewer-bg: rgba(15, 42, 48, 0.08);
+  --theme-shadow: rgba(15, 42, 48, 0.14);
+
+  /* PullCord positioning and color — anchored cleanly behind top-right header edge */
+  --pullcord-top: 0px;
+  --pullcord-right: 0.75rem;
+  --pullcord-z: 35;
+  --pullcord-ink: rgba(15, 42, 48, 0.55);
+  --pullcord-knob-top: #0F2A30;
+  --pullcord-knob-bottom: #1F4A54;
+  --pullcord-knob-stroke: rgba(15, 42, 48, 0.25);
+}
+
+[data-theme="dark"] {
+  --theme-bg: #0F2A30;
+  --theme-surface: #14333A;
+  --theme-surface-alt: #0B2025;
+  --theme-fg: #F5F1E8;
+  --theme-fg-muted: #B6CBC8;
+  --theme-fg-soft: rgba(245, 241, 232, 0.88);
+  --theme-border: rgba(245, 241, 232, 0.14);
+  --theme-border-strong: rgba(133, 206, 209, 0.35);
+  --theme-header-bg: rgba(15, 42, 48, 0.84);
+  --theme-header-bg-solid: rgba(15, 42, 48, 0.94);
+
+  --theme-accent: #85CED1;
+  --theme-accent-soft: rgba(133, 206, 209, 0.18);
+  --theme-on-accent: #0F2A30;
+
+  --theme-btn-bg: #85CED1;
+  --theme-btn-fg: #0F2A30;
+  --theme-btn-hover-bg: #F5F1E8;
+  --theme-btn-hover-fg: #0F2A30;
+
+  --theme-ribbon: #85CED1;
+  --theme-ribbon-opacity: 0.22;
+  --theme-dot-scale: 0.55;
+
+  --theme-marquee-bg: #0A1E23;
+  --theme-marquee-fg: #F5F1E8;
+  --theme-marquee-sep: rgba(133, 206, 209, 0.7);
+
+  --theme-footer-bg: #0A1E23;
+  --theme-footer-fg: #F5F1E8;
+  --theme-footer-fg-soft: rgba(245, 241, 232, 0.8);
+  --theme-footer-border: rgba(245, 241, 232, 0.14);
+  --theme-footer-accent: #85CED1;
+  --theme-footer-btn-bg: #85CED1;
+  --theme-footer-btn-fg: #0F2A30;
+  --theme-footer-outline: rgba(133, 206, 209, 0.45);
+  --theme-footer-outline-hover-bg: #85CED1;
+  --theme-footer-outline-hover-fg: #0F2A30;
+
+  --theme-modal-backdrop: rgba(6, 17, 20, 0.84);
+  --theme-viewer-bg: rgba(6, 17, 20, 0.5);
+  --theme-shadow: rgba(0, 0, 0, 0.45);
+
+  --pullcord-ink: rgba(133, 206, 209, 0.65);
+  --pullcord-knob-top: #85CED1;
+  --pullcord-knob-bottom: #5FAFB3;
+  --pullcord-knob-stroke: rgba(245, 241, 232, 0.35);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --pullcord-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --pullcord-right: 2.25rem;
+  }
+}
+
+@theme {
+  --color-cream: #F5F1E8;
+  --color-aqua: #85CED1;
+  --color-ink: #0F2A30;
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--theme-bg);
+    color: var(--theme-fg);
+    font-family: "DM Sans", system-ui, sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  body {
+    background-color: var(--theme-bg);
+    color: var(--theme-fg);
+    overflow-x: hidden;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--theme-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Harmonize PullCord weight with the Crema / Aqua / Tinta palette */
+.pullcord #pc-knob stop:first-child {
+  stop-color: var(--pullcord-knob-top);
+}
+.pullcord #pc-knob stop:last-child {
+  stop-color: var(--pullcord-knob-bottom);
+}
+.pullcord svg circle {
+  stroke: var(--pullcord-knob-stroke);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    transition: none;
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
